@@ -114,8 +114,8 @@ function Write-Log {
     $ts = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
     $line = "[$ts] $Message"
     try {
-        Add-Content -Path $script:LogPath -Value $line -Encoding utf8 -ErrorAction SilentlyContinue
-    } catch {}
+        Add-Content -Path $script:LogPath -Value $line -Encoding utf8 -ErrorAction Stop
+    } catch { Write-Verbose "Could not write the log. $($_.Exception.Message)" }
     if ($Host.UI.RawUI) {
         Write-Verbose $line
     }
@@ -358,7 +358,7 @@ function Get-ActiveGameSession {
                     Identifier = "AppID $appId"
                 }
             }
-        } catch {}
+        } catch { Write-Verbose "Steam game status unavailable. $($_.Exception.Message)" }
     }
 
     # 2. Custom or known game process detection
@@ -439,7 +439,7 @@ function Invoke-GpuEnforcement {
 
         if (-not $Simulate) {
             $exePath = $null
-            try { $exePath = $proc.MainModule.FileName } catch {}
+            try { $exePath = $proc.MainModule.FileName } catch { Write-Verbose "Could not get the executable path for PID $($proc.Id). $($_.Exception.Message)" }
             if ($exePath -and -not $script:TerminatedToRestore.Contains($exePath)) {
                 $script:TerminatedToRestore.Add($exePath)
             }
@@ -469,7 +469,7 @@ function Invoke-GpuEnforcement {
             $actions += $action
             if (-not $Simulate) {
                 $exePath = $null
-                try { $exePath = $p.MainModule.FileName } catch {}
+                try { $exePath = $p.MainModule.FileName } catch { Write-Verbose "Could not get the executable path for PID $($p.Id). $($_.Exception.Message)" }
                 if ($exePath -and -not $script:TerminatedToRestore.Contains($exePath)) {
                     $script:TerminatedToRestore.Add($exePath)
                 }

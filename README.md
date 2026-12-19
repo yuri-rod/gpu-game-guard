@@ -119,11 +119,12 @@ $adapters = @(
 Run the [Pester tests](tests/GpuGameGuard.Tests.ps1) in PowerShell:
 
 ```powershell
-Install-Module Pester -MinimumVersion 6.0.0 -MaximumVersion 6.999.999 -Scope CurrentUser
+Install-Module Pester -RequiredVersion 6.3.0 -Scope CurrentUser
+Import-Module Pester -RequiredVersion 6.3.0
 Invoke-Pester -Path .\tests\GpuGameGuard.Tests.ps1 -Output Detailed -CI
 ```
 
-The tests cover version reporting, adapter selection, protection precedence, custom-game protection and simulated enforcement with mocked process operations. They do not validate live DXGI counters, browser recovery, scheduled-task sessions or actual GPU memory release. [CI](.github/workflows/ci.yml) runs Pester, parsing checks and PSScriptAnalyzer on Windows; analyzer errors fail the job and warnings are reported.
+The tests cover version reporting, adapter selection, protection precedence, custom-game protection and simulated enforcement with mocked process operations. They do not validate live DXGI counters, browser recovery, scheduled-task sessions or actual GPU memory release. [CI](.github/workflows/ci.yml) runs Pester, parsing checks and PSScriptAnalyzer 1.25.0 on Windows. Analyzer errors fail the job and warnings are reported.
 
 For changes, include a focused regression test and distinguish mocked checks from Windows hardware validation in the pull request.
 
